@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3 uid="uid://xge4aq1noyn2"]
+
+[ext_resource type="Script" uid="uid://5du8dqoekajy" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://b7ycu4i20hdwq" path="res://assets/arena.png" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cx7xn0meatu0l" path="res://manager/lobby_manager.tscn" id="2_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://dejuot7lc5bpp" path="res://manager/enemy_manager.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c5od84yiw1ykx" path="res://ui/game_ui/game_ui.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://cli0uefmc6fkm" path="res://game_object/kcamera/kcamera.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dy3jw4bnuxeur" path="res://ui/pause_menu/pause_menu.tscn" id="6_tefeu"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_0wfyh")
+
+[node name="LobbyManager" parent="." instance=ExtResource("2_o6xl0")]
+
+[node name="EnemyManager" parent="." node_paths=PackedStringArray("enemy_spawn_root") instance=ExtResource("2_sugp2")]
+enemy_spawn_root = NodePath("../YSortRoot")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://5mg2gwb6rsgm", "uid://b7g0udw0vd5cv")
+spawn_path = NodePath("../YSortRoot")
+
+[node name="GameUI" parent="." node_paths=PackedStringArray("enemy_manager") instance=ExtResource("4_jyhfs")]
+enemy_manager = NodePath("../EnemyManager")
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_tefeu")]
+visible = false
+
+[node name="PlayerSpawnPosition" type="Marker2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Arena" type="Sprite2D" parent="."]
+position = Vector2(320, 184)
+texture = ExtResource("2_0wfyh")
+metadata/_edit_lock_ = true
+
+[node name="SpawnRect" type="ReferenceRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -110.0
+offset_right = 207.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 4)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(97, 52, 97, 300, 543, 300, 543, 52)
+
+[node name="BackgroundEffects" type="Node2D" parent="." groups=["background_effects"]]
+
+[node name="ArenaClipMask" type="Sprite2D" parent="BackgroundEffects" groups=["arena_clip_mask"]]
+unique_name_in_owner = true
+clip_children = 1
+position = Vector2(320, 180)
+scale = Vector2(0.991111, 0.953846)
+texture = ExtResource("2_0wfyh")
+metadata/_edit_lock_ = true
+
+[node name="YSortRoot" type="Node2D" parent="."]
+y_sort_enabled = true
+metadata/_edit_lock_ = true
+
+[node name="KCamera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("5_tbgi4")
+metadata/_custom_type_script = "uid://cli0uefmc6fkm"

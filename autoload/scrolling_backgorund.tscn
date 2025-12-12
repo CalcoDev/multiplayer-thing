@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dovfsr5hoimld"]
+
+[ext_resource type="Shader" uid="uid://ce7553qwjqdkn" path="res://resources/shader/main_menu_background.gdshader" id="1_1n2aq"]
+[ext_resource type="Texture2D" uid="uid://dfs1n8ueum8yd" path="res://assets/background.png" id="2_oq8jh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5wg5"]
+shader = ExtResource("1_1n2aq")
+shader_parameter/u_scroll_speed = Vector2(0.04, 0.02)
+
+[node name="ScrollingBackgorund" type="Sprite2D"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_i5wg5")
+position = Vector2(320, 180)
+rotation = -0.785397
+texture = ExtResource("2_oq8jh")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 1280)
+metadata/_edit_lock_ = true

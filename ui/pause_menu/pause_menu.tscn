@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://dy3jw4bnuxeur"]
+
+[ext_resource type="Script" uid="uid://bud5meo4quhnd" path="res://ui/pause_menu/pause_menu.gd" id="1_jbgdu"]
+[ext_resource type="PackedScene" uid="uid://dovfsr5hoimld" path="res://autoload/scrolling_backgorund.tscn" id="1_mnjdh"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+script = ExtResource("1_jbgdu")
+
+[node name="ScrollingBackgorund" parent="." instance=ExtResource("1_mnjdh")]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "PAUSED"
+
+[node name="ResumeButton" type="Button" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit to Menu"

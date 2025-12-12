@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dejuot7lc5bpp"]
+
+[ext_resource type="Script" uid="uid://lq38w54cvd1o" path="res://manager/enemy_manager.gd" id="1_fq440"]
+[ext_resource type="PackedScene" uid="uid://b7g0udw0vd5cv" path="res://entities/enemy/enemy.tscn" id="2_46ilc"]
+
+[node name="EnemyManager" type="Node"]
+script = ExtResource("1_fq440")
+enemy_scene = ExtResource("2_46ilc")
+
+[node name="RoundTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SpawnIntervalTimer" type="Timer" parent="."]
+autostart = true
